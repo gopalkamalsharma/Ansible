@@ -15,6 +15,7 @@ ssh-copy-id -f "-o IdentityFile <PATH TO PEM FILE>" ubuntu@<INSTANCE-PUBLIC-IP>
 
 ### Using Password 
 
-- Go to the file `/etc/ssh/sshd_config.d/60-cloudimg-settings.conf`
+- Go to the file `sudo nano /etc/ssh/sshd_config.d/60-cloudimg-settings.conf`
 - Update `PasswordAuthentication yes`
 - Restart SSH -> `sudo systemctl restart ssh`
+- Reset Password -> `sudo passwd ubuntu`
