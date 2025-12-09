@@ -1,0 +1,17 @@
+---
+- hosts: localhost
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Launch EC2 Instance with Public IP
+      amazon.aws.ec2_instance:
+        name: "public-compute-instance"
+        #key_name: "prod-ssh-key"
+        #vpc_subnet_id: subnet-5ca1ab1e
+        instance_type: t2.micro
+        security_group: default
+        network_interfaces:
+          - assign_public_ip: true
+        image_id: ami-02b8269d5e85954ef
+        access_key: "{{ aws_access_key }}"
+        secret_key: "{{ aws_secret_key }}"
